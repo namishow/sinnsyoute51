@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：日清戦争</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 45%, #881337 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-landmark"></i> 高校日本史探究 プリントNo.51 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>日清戦争マスタークイズ</span>
+        </h1>
+        <p class="text-blue-100 text-xs md:text-sm mt-1">壬午軍乱・甲申事変・天津条約から甲午農民戦争・下関条約・三国干渉・台湾領有まで完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-blue-900 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-anchor"></i><i class="fa-solid fa-scroll"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">日清戦争 全20問マスタークイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                プリントNo.51の全範囲（朝鮮の開国と壬午軍乱・甲申事変・天津条約・防穀令事件・甲午農民戦争・戦況・下関条約・三国干渉・臥薪嘗胆・台湾統治）を徹底網羅した4択小テストです。<br>
+                用語・人名・条約内容・賠償金額・年代順まで完全収録！
+            </p>
+
+            <div class="bg-blue-50/90 rounded-2xl p-4 mb-6 text-left border border-blue-200">
+                <h3 class="font-bold text-blue-900 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-blue-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによる正解・不正解のBGM効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 試験後に復習できる「プリント51要点まとめ」カード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-blue-800 to-rose-800 hover:from-blue-700 hover:to-rose-700 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-blue-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-blue-800 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 20</span>
+                    <span id="combo-badge" class="hidden bg-rose-600 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音オン/オフ" class="text-gray-500 hover:text-blue-800 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-blue-800 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-blue-700 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-blue-800 tracking-wider uppercase">日清戦争 (No.51)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-800 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-blue-100 text-blue-700 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-blue-800 mb-4">ランク判定中...</p>
+
+            <div class="bg-blue-50/90 rounded-2xl p-5 mb-5 border border-blue-200">
+                <div class="text-xs text-blue-900 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-blue-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-blue-900">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-blue-950">20問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-blue-800 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント51要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-blue-100/80 text-xs">
+        高校日本史探究 授業プリントNo.51「日清戦争」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-blue-800"></i> 日清戦争（プリントNo.51）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">朝鮮をめぐる日清の対立から、下関条約・三国干渉・台湾領有まで一気におさえよう！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-blue-50 rounded-xl border border-blue-200">
+                    <span class="font-bold text-blue-900 block mb-1">🇰🇷 1. 朝鮮の開国と日清の対立（1876〜1894年）</span>
+                    <ul class="list-disc list-inside space-y-1 text-blue-950">
+                        <li><b>1876年 日朝修好条規</b> → <b>1880年 漢城に日本公使館設置</b>（花房義質）。</li>
+                        <li><b>1882年 壬午軍乱</b>：大院君と結んだ旧軍兵士が反乱、日本公使館襲撃。清の介入で鎮圧され、日本は<b>済物浦条約</b>（公使館警備兵駐留権・賠償金）を締結。乱後、朝鮮（閔氏政権）は清国に接近。</li>
+                        <li><b>1884年 甲申事変</b>：清仏戦争の機をとらえ、金玉均・朴泳孝ら<b>独立党（親日派）</b>が<b>事大党政権（親清派）</b>に対してクーデターを起こすも、清軍の介入で3日で失敗。</li>
+                        <li><b>1885年 天津条約</b>：日本全権<b>伊藤博文</b>・清国全権<b>李鴻章</b>が締結。①日清両軍の朝鮮からの撤兵、②将来出兵する際の<b>事前相互通告</b>を取り決め。</li>
+                        <li><b>1889〜1893年 防穀令事件</b>：朝鮮地方官が凶作を理由に大豆・米の輸出を禁止→日本が賠償金を獲得。</li>
+                        <li><b>1894年 甲午農民戦争（東学党の乱）</b>：全琫準を指導者とする農民蜂起。朝鮮政府の要請で清が出兵し、日本も天津条約に基づき出兵。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-rose-50 rounded-xl border border-rose-200">
+                    <span class="font-bold text-rose-900 block mb-1">⚔️ 2. 日清戦争・下関条約・三国干渉・台湾領有</span>
+                    <ul class="list-disc list-inside space-y-1 text-rose-950">
+                        <li><b>経過（1894〜1895）</b>：1894.7 <b>豊島沖海戦</b> → 1894.8 宣戦布告。陸軍は平壌占領・<b>旅順占領（遼東半島制圧）</b>、海軍は<b>黄海海戦</b>・<b>威海衛攻撃</b>で清の北洋艦隊を壊滅。</li>
+                        <li><b>下関条約（1895.4）</b>：日本全権（伊藤博文・陸奥宗光）・清国全権（李鴻章）。①朝鮮の独立承認（清の宗主権放棄）、②<b>遼東半島・台湾・澎湖諸島の割譲</b>、③<b>賠償金2億両（約3億1000万円）</b>、④<b>沙市・重慶・蘇州・杭州の開港開市</b>、⑤<b>最恵国待遇</b>の獲得（→1896年 <b>日清通商航海条約</b>）。</li>
+                        <li><b>三国干渉（1895.4〜5）</b>：<b>ロシア・ドイツ・フランス</b>が遼東半島の清国への返還を勧告。日本は受諾し、還付金<b>3000万両（約4500万円）</b>と引き換えに返還。国内では「<b>臥薪嘗胆</b>」を合言葉に対露軍拡が進む。</li>
+                        <li><b>台湾領有</b>：<b>台湾総督府</b>設置（初代総督：<b>樺山資紀</b>）、中央銀行の役割を担う<b>台湾銀行</b>創設（1899）。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound Effects Synthesizer
+        // ==========================================
+        class SoundManager {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+            init() {
+                try {
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (AudioCtx) {
+                            this.ctx = new AudioCtx();
+                        }
+                    }
+                    if (this.ctx && this.ctx.state === 'suspended') {
+                        this.ctx.resume();
+                    }
+                } catch (e) {
+                    console.warn('Web Audio API init skipped:', e);
+                }
+            }
+            playTone(freq, type, startTime, duration, volume = 0.2) {
+                if (!this.enabled || !this.ctx) return;
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, startTime);
+                    gain.gain.setValueAtTime(volume, startTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(startTime);
+                    osc.stop(startTime + duration);
+                } catch (e) {
+                    console.warn('Audio playback error:', e);
+                }
+            }
+            playCorrect() {
+                this.init();
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                // ピンポン♪（明るく爽やかな2音和音）
+                this.playTone(659.25, 'sine', now, 0.16, 0.25);        // E5
+                this.playTone(880.00, 'sine', now + 0.13, 0.35, 0.28); // A5
+                this.playTone(1318.5, 'triangle', now + 0.13, 0.35, 0.12); // E6
+            }
+            playWrong() {
+                this.init();
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                // ブブー（低音の不協和音）
+                this.playTone(146.83, 'sawtooth', now, 0.22, 0.2);        // D3
+                this.playTone(138.59, 'sawtooth', now + 0.18, 0.32, 0.2); // C#3
+            }
+            playFinish() {
+                this.init();
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                // ファンファーレ♪
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((n, i) => {
+                    this.playTone(n, 'triangle', now + i * 0.12, 0.35, 0.22);
+                });
+            }
+        }
+
+        const sound = new SoundManager();
+
+        function toggleSound() {
+            sound.enabled = !sound.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (sound.enabled) {
+                sound.init();
+                icon.className = 'fa-solid fa-volume-high text-blue-800';
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-gray-400';
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (20 Questions - Sheet No.51)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 朝鮮の開国と漢城公使館設置（1876〜1880年） (No.51)",
+                question: "1876年の日朝修好条規締結後、1880年に日本が公使館を設置した朝鮮の都はどこか？",
+                correctAnswer: "漢城（現在のソウル）",
+                dummyAnswers: [
+                    "平壌",
+                    "釜山",
+                    "旅順"
+                ],
+                explanation: "1876年の日朝修好条規で開国させた後、日本は1880年に朝鮮の首都「漢城（現在のソウル）」に公使館を設置し、初代弁理公使として花房義質を派遣しました！"
+            },
+            {
+                category: "2. 壬午軍乱（1882年）と済物浦条約 (No.51)",
+                question: "1882年、朝鮮政府の開化政策や軍制改革に不満を抱いた旧軍兵士が、国王高宗の父である大院君と結んで反乱を起こし、日本公使館を襲撃した事件と、乱後に日本が朝鮮と結んだ条約の組み合わせとして正しいものはどれか？",
+                correctAnswer: "事件：壬午軍乱（じんごぐんらん） ／ 条約：済物浦条約（さいもっぽじょうやく）",
+                dummyAnswers: [
+                    "事件：甲申事変（こうしんじへん） ／ 条約：天津条約",
+                    "事件：江華島事件 ／ 条約：日朝修好条規",
+                    "事件：甲午農民戦争 ／ 条約：下関条約"
+                ],
+                explanation: "1882年の「壬午軍乱」は清軍の介入で鎮圧され、朝鮮（閔氏政権）は清国への従属を強めました。日本は朝鮮と「済物浦条約」を結び、賠償金支払いや公使館警備兵の駐留権を獲得しました！"
+            },
+            {
+                category: "3. 甲申事変（1884年）の経過と結果 (No.51)",
+                question: "1884年、清仏戦争で清国が苦戦している機をとらえ、金玉均・朴泳孝ら独立党（親日派）が、日本公使館の援助を得て事大党政権（親清派・閔氏政権）に対して起こしたクーデター事件を何というか？",
+                correctAnswer: "甲申事変",
+                dummyAnswers: [
+                    "壬午軍乱",
+                    "甲午農民戦争",
+                    "大津事件"
+                ],
+                explanation: "1884年の「甲申事変」では、独立党（開化派）が一時新政権を樹立しましたが、袁世凱率いる清軍の武力介入によってわずか3日で失敗に終わりました！"
+            },
+            {
+                category: "4. 天津条約（1885年）の締結者と内容 (No.51)",
+                question: "甲申事変の事後処理のため、1885年4月に締結された「天津条約」の日清双方の全権代表と、主な取り決め内容の組み合わせとして正しいものはどれか？",
+                correctAnswer: "全権：伊藤博文（日本）・李鴻章（清） ／ 内容：日清両軍の朝鮮からの撤兵と、将来出兵する際の事前相互通告",
+                dummyAnswers: [
+                    "全権：陸奥宗光（日本）・袁世凱（清） ／ 内容：朝鮮の独立承認と遼東半島の日本への割譲",
+                    "全権：黒田清隆（日本）・李鴻章（清） ／ 内容：釜山・仁川・元山の3港開港と領事裁判権の承認",
+                    "全権：小村寿太郎（日本）・張作霖（清） ／ 内容：南満洲鉄道の権益譲渡と関税自主権の回復"
+                ],
+                explanation: "1885年の「天津条約」は伊藤博文と李鴻章の間で結ばれ、①両軍の朝鮮撤兵、②将来派兵する際の事前行文知照（相互通告）が定められました。これが1894年の日清両軍出兵の根拠となります！"
+            },
+            {
+                category: "5. 防穀令事件（1889〜1893年） (No.51)",
+                question: "1889年〜1893年にかけて日朝間で外交問題となり、日本が朝鮮政府に賠償金を支払わせることで決着した「防穀令事件」の説明として、正しいものはどれか？",
+                correctAnswer: "朝鮮の地方官（咸鏡道・黄海道など）が凶作や国内の食糧不足を理由に、日本への大豆や米などの穀物輸出を禁止したため、日朝通商章程違反だとして日本政府が強く抗議した事件。",
+                dummyAnswers: [
+                    "日本政府が朝鮮産米の日本国内への輸入を全面禁止したため、朝鮮の農民が日本公使館を焼き討ちした事件。",
+                    "清国軍艦が長崎港に無断入港し、日本の米穀倉庫から食糧を略奪した事件。",
+                    "ロシア帝国が朝鮮の釜山港を封鎖し、日朝間の海上貿易を全面停止させた事件。"
+                ],
+                explanation: "日朝修好条規・通商章程により朝鮮から大量の米や大豆が日本へ輸出されたため、朝鮮国内で食糧難・物価高騰が生じました。これに対して地方官が発令した輸出禁止令（防穀令）をめぐる紛争が「防穀令事件」です！"
+            },
+            {
+                category: "6. 甲午農民戦争（東学党の乱・1894年） (No.51)",
+                question: "1894年、全琫準（ぜんほうじゅん）らを指導者として朝鮮南部（全羅道）で起こり、「輔国安民」「斥倭洋（日本・西洋の排撃）」を掲げて拡大し、日清両軍の朝鮮出兵と日清戦争の直接のきっかけとなった民衆蜂起は何か？",
+                correctAnswer: "甲午農民戦争（東学党の乱）",
+                dummyAnswers: [
+                    "義和団事件",
+                    "太平天国の乱",
+                    "辛亥革命"
+                ],
+                explanation: "新興宗教「東学」の組織を基盤とした「甲午農民戦争（東学党の乱）」に対し、朝鮮政府が清国に援軍を要請したため、日本も天津条約にもとづいて出兵し、日清戦争へと突入しました！"
+            },
+            {
+                category: "7. 日清戦争の開戦経緯（1894年7月〜8月） (No.51)",
+                question: "1894年7月、日清両軍が朝鮮で衝突した最初の海戦（清軍輸送船高陞号の撃沈など）と、それに続いて日本が清国に宣戦布告した年月の組み合わせとして正しいものはどれか？",
+                correctAnswer: "豊島沖海戦（1894年7月） → 宣戦布告（1894年8月）",
+                dummyAnswers: [
+                    "日本海海戦（1905年5月） → 宣戦布告（1904年2月）",
+                    "黄海海戦（1894年9月） → 宣戦布告（1894年11月）",
+                    "江華島事件（1875年9月） → 宣戦布告（1876年2月）"
+                ],
+                explanation: "1894年7月23日の日本軍による朝鮮王宮占領に続き、7月25日に「豊島沖（ほうとうおき）海戦」および成歓の戦いで武力衝突が始まり、8月1日に日清双方が宣戦布告しました！"
+            },
+            {
+                category: "8. 日清戦争における陸軍の作戦展開 (No.51)",
+                question: "日清戦争における日本陸軍の進撃ルートに関する説明として、正しいものはどれか？",
+                correctAnswer: "朝鮮半島の平壌を占領して清軍を朝鮮から駆逐した後、鴨緑江を渡って清国内へ進撃し、遼東半島の要衝である旅順を占領した。",
+                dummyAnswers: [
+                    "台湾に上陸して台北を占領した後、長江をさかのぼって北京を直接陥落させた。",
+                    "ウラジオストクに上陸してシベリア鉄道を遮断し、奉天会戦で清軍を包囲した。",
+                    "朝鮮半島から一歩も前進せず、漢城周辺で終戦まで防衛戦を続けた。"
+                ],
+                explanation: "日本陸軍は1894年9月に「平壌」を占領して朝鮮半島を制圧し、さらに11月には遼東半島南端の軍港「旅順（りょじゅん）」を占領して遼東半島を制圧しました！"
+            },
+            {
+                category: "9. 日清戦争における海軍の作戦展開 (No.51)",
+                question: "日清戦争における日本海軍の戦いに関する説明として、正しいものはどれか？",
+                correctAnswer: "1894年9月の「黄海海戦」で制海権を握り、さらに1895年2月に山東半島の軍港「威海衛（いかいえい）」を陸海から攻撃して、清の北洋艦隊を壊滅させた。",
+                dummyAnswers: [
+                    "東郷平八郎率いる連合艦隊が、対馬沖の「日本海海戦」でバルチック艦隊を撃滅した。",
+                    "開戦直後の豊島沖海戦で日本艦隊が全滅したため、陸軍のみで戦争を継続した。",
+                    "アメリカ・イギリス連合艦隊の支援を受け、広州と上海を海上封鎖した。"
+                ],
+                explanation: "連合艦隊（司令長官：伊東祐亨）は「黄海海戦」で勝利して黄海の制海権を握り、さらに「威海衛」を攻撃して丁汝昌率いる清の「北洋艦隊」を降伏・壊滅させました！"
+            },
+            {
+                category: "10. 下関条約の締結（1895年4月）と全権代表 (No.51)",
+                question: "1895年4月、山口県下関の春帆楼（しゅんぱんろう）で調印された講和条約「下関条約」における、日本側全権と清国側全権の組み合わせとして正しいものはどれか？",
+                correctAnswer: "日本全権：伊藤博文・陸奥宗光 ／ 清国全権：李鴻章",
+                dummyAnswers: [
+                    "日本全権：小村寿太郎 ／ 清国全権：ウィッテ",
+                    "日本全権：黒田清隆・井上馨 ／ 清国全権：袁世凱",
+                    "日本全権：山県有朋・大隈重信 ／ 清国全権：康有為"
+                ],
+                explanation: "当時の首相「伊藤博文」と外相「陸奥宗光」が日本全権、直隷総督兼北洋大臣の「李鴻章」が清国全権として下関条約に調印しました！"
+            },
+            {
+                category: "11. 下関条約の内容①（領土割譲と朝鮮の地位） (No.51)",
+                question: "1895年4月締結の「下関条約」で定められた、朝鮮の地位および清国から日本へ割譲された領土の組み合わせとして正しいものはどれか？",
+                correctAnswer: "朝鮮の独立承認（清の宗主権放棄） ／ 遼東半島・台湾・澎湖諸島の割譲",
+                dummyAnswers: [
+                    "朝鮮の日本併合承認 ／ 樺太南半部・関東州の割譲",
+                    "朝鮮の清国領有確認 ／ 朝鮮半島全土・海南島の割譲",
+                    "朝鮮の永世中立国化 ／ 千島列島・沖縄諸島の割譲"
+                ],
+                explanation: "下関条約の第1条で「朝鮮の完全無欠なる独立自主（＝清の宗主権否定）」を認めさせ、第2条で「遼東半島・台湾・澎湖諸島」の日本への割譲を取り決めました！"
+            },
+            {
+                category: "12. 下関条約の内容②（賠償金・開港開市・通商特権） (No.51)",
+                question: "下関条約における賠償金額と、新たに開港・開市された4都市、および条約後に結ばれた通商条約に関する説明として、誤っているものはどれか？",
+                correctAnswer: "清国は賠償金として日本に10億両（約15億円）を支払い、日本は清国に領事裁判権を与えた。",
+                dummyAnswers: [
+                    "清国が日本に支払う賠償金は2億両（日本円で約3億1000万円）と定められた。",
+                    "新たに開港・開市された4都市は、沙市・重慶・蘇州・杭州である。",
+                    "日本は清国から片務的最恵国待遇や開港場での企業設立権を獲得し、1896年に日清通商航海条約を締結した。"
+                ],
+                explanation: "下関条約の賠償金は「2億両（約3億1000万円）」であり、当時の日本の国家歳入（約8000万円）の約4年分に相当する巨額でした！また日本が一方的に最恵国待遇・領事裁判権を獲得しました。"
+            },
+            {
+                category: "13. 三国干渉（1895年4月〜5月）の3ヵ国と要求 (No.51)",
+                question: "下関条約調印のわずか6日後（1895年4月23日）、東アジアの平和を乱すという口実で、日本に対して「遼東半島を清国へ返還すること」を勧告（要求）したヨーロッパの3ヵ国（三国干渉）はどれか？",
+                correctAnswer: "ロシア・ドイツ・フランス",
+                dummyAnswers: [
+                    "イギリス・アメリカ・ロシア",
+                    "ロシア・イギリス・フランス",
+                    "ドイツ・イタリア・オーストリア"
+                ],
+                explanation: "南下政策を進める「ロシア」が、同盟国の「フランス」と、ロシアの関心を極東に向けさせたい「ドイツ」を誘って「三国干渉」を行いました（イギリス・アメリカは不参加）！"
+            },
+            {
+                category: "14. 三国干渉の結果と還付金 (No.51)",
+                question: "ロシア・ドイツ・フランスによる三国干渉に対して日本政府がとった対応と、清国から受け取った遼東半島還付金の額として正しいものはどれか？",
+                correctAnswer: "列強3ヵ国と戦う余力がないと判断して勧告を受諾し、遼東半島を清国に返還する代償として還付金3000万両（約4500万円）を受け取った。",
+                dummyAnswers: [
+                    "勧告を断固拒否してロシアと開戦し、バイカル湖以東のシベリアを獲得した。",
+                    "遼東半島と引き換えに、香港とマカオをイギリス・ポルトガルから譲り受けた。",
+                    "無償で遼東半島を返還したうえ、逆に日本がロシアへ賠償金1億両を支払った。"
+                ],
+                explanation: "国力の差から日本政府（第2次伊藤内閣）は涙をのんで三国干渉を受諾し、1895年11月の遼東半島還付条約により還付金「3000万両（約4500万円）」と引き換えに返還しました！"
+            },
+            {
+                category: "15. 三国干渉後の国内世論と「臥薪嘗胆」 (No.51)",
+                question: "三国干渉によって遼東半島を返還せざるを得なくなった後、日本国内で国家主義的風潮が高まり、将来ロシアに報復するための軍備拡張（対露戦準備）や重税・耐乏生活を国民に呼びかける合言葉となった四字熟語は何か？",
+                correctAnswer: "臥薪嘗胆（がしんしょうたん）",
+                dummyAnswers: [
+                    "富国強兵（ふこくきょうへい）",
+                    "尊王攘夷（そんのうじょうい）",
+                    "和魂洋才（わこんようさい）"
+                ],
+                explanation: "「臥薪嘗胆（薪の上に寝て苦い胆をなめる＝目的を遂げるために苦難に耐える）」を合言葉に、政府は日清戦争の賠償金をつぎ込んで大規模な軍備拡張を進めました！"
+            },
+            {
+                category: "16. 台湾領有と台湾総督府・台湾銀行 (No.51)",
+                question: "下関条約によって日本最初の植民地となった台湾の統治機構に関する説明として、正しいものはどれか？",
+                correctAnswer: "台北に「台湾総督府」を設置し、初代台湾総督には日清戦争時の海軍軍令部長であった樺山資紀が就任し、さらに中央銀行の役割を担う「台湾銀行」が創設された。",
+                dummyAnswers: [
+                    "東京に「拓務省」のみを置き、台湾現地には総督府も軍隊も一切派遣しなかった。",
+                    "初代台湾総督には伊藤博文が就任し、台湾住民にただちに衆議院議員選挙権を与えた。",
+                    "台湾の通貨発行権はすべてイギリスの香港上海銀行に委ねられた。"
+                ],
+                explanation: "台湾島民の激しい武力抵抗（台湾民主国の抗戦など）を鎮圧した日本は、台北に「台湾総督府」（初代総督：樺山資紀、のち第4代児玉源太郎・民政長官後藤新平）を置き、1899年に「台湾銀行」を創設しました！"
+            },
+            {
+                category: "17. 壬午軍乱（1882）と甲申事変（1884）の比較 (No.51)",
+                question: "1882年の「壬午軍乱」と1884年の「甲申事変」の性格の違いに関する説明として、正しいものはどれか？",
+                correctAnswer: "壬午軍乱は保守派の大院君と結ぶ旧軍兵士の反乱で日本公使館が襲撃されたのに対し、甲申事変は親日派（独立党）が日本と結んで親清派（事大党）政権を倒そうとしたクーデターであった。",
+                dummyAnswers: [
+                    "壬午軍乱は日清戦争の講和会議であり、甲申事変は三国干渉のことである。",
+                    "壬午軍乱は親日派のクーデターであり、甲申事変は農民による東学党の乱である。",
+                    "壬午軍乱も甲申事変も、いずれもアメリカ軍が朝鮮に上陸して鎮圧した事件である。"
+                ],
+                explanation: "この2つの事件の構図の対比は入試頻出です！「壬午軍乱（1882）＝大院君・旧軍兵士・反日（日本公使館襲撃）」→「甲申事変（1884）＝独立党（金玉均）・親日クーデター」と明確に区別しよう！"
+            },
+            {
+                category: "18. 下関条約の開港・開市4都市の覚え方 (No.51)",
+                question: "下関条約によって清国が新たに日本に開港・開市することを認めた4つの都市として、すべて正しい組み合わせはどれか？",
+                correctAnswer: "沙市・重慶・蘇州・杭州",
+                dummyAnswers: [
+                    "上海・寧波・福州・廈門",
+                    "旅順・大連・奉天・ハルビン",
+                    "南京・漢口・天津・北京"
+                ],
+                explanation: "下関条約で開かれたのは長江中上流域と江南の商業都市「沙市・重慶・蘇州・杭州」の4都市です！（上海・寧波・福州・廈門・広州は1842年の南京条約の5港）"
+            },
+            {
+                category: "19. 人物と役割のマッチング (No.51)",
+                question: "プリントNo.51に登場する人物と、その役割・出来事の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "李鴻章：清国側全権として下関条約・天津条約に調印し、のちに初代台湾総督に就任した。",
+                dummyAnswers: [
+                    "伊藤博文：天津条約および下関条約の日本側全権を務めた。",
+                    "陸奥宗光：第2次伊藤内閣の外務大臣として下関条約の日本側全権を務めた。",
+                    "樺山資紀：台湾総督府の初代総督に就任した。"
+                ],
+                explanation: "李鴻章は清国の政治家であり、天津条約・下関条約の清国側全権です！初代台湾総督に就任したのは薩摩出身の海軍大将「樺山資紀」です。"
+            },
+            {
+                category: "20. プリントNo.51 総合年代順まとめ (No.51)",
+                question: "プリントNo.51「日清戦争」の主要な出来事を古い順（年代順）に正しく並べ替えたものはどれか？\nア：天津条約の締結（伊藤博文・李鴻章）\nイ：甲午農民戦争（東学党の乱）の発生と日清両軍の朝鮮出兵\nウ：壬午軍乱の発生と済物浦条約の締結\nエ：下関条約の調印と三国干渉の発生",
+                correctAnswer: "ウ（1882） → ア（1885） → イ（1894） → エ（1895）",
+                dummyAnswers: [
+                    "ア（1885） → ウ（1882） → イ（1894） → エ（1895）",
+                    "ウ（1882） → イ（1894） → ア（1885） → エ（1895）",
+                    "ウ（1882） → ア（1885） → エ（1895） → イ（1894）"
+                ],
+                explanation: "全20問お疲れさまでした！1882年壬午軍乱 → 1884年甲申事変 → 1885年天津条約 → 1889〜93年防穀令事件 → 1894年甲午農民戦争・日清戦争開戦 → 1895年4月下関条約・三国干渉という一連の流れを完璧にマスターしました！"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation card & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Render option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-xl border border-gray-200 bg-white hover:bg-blue-50 hover:border-blue-300 font-bold text-xs md:text-sm text-gray-700 transition-all flex items-center justify-between shadow-sm group';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-blue-800 group-hover:text-white text-gray-500 font-bold text-xs flex items-center justify-center transition-colors shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <span>${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-blue-800 transition-colors ml-2"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-blue-50', 'hover:border-blue-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-red-100', 'border-red-400', 'text-red-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-red-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 100 / quizData.length;
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-red-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-red-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `${quizData.length}問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：日清戦争 完全マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！壬午軍乱・甲申事変・天津条約の経緯から、日清戦争の戦況・下関条約・三国干渉・台湾統治まで完全にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-blue-100 text-blue-700 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！朝鮮をめぐる条約・事件の年代順や下関条約の重要項目もしっかり整理できています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-blue-100 text-blue-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント51要点まとめ」ボタンから、壬午軍乱と甲申事変の違いや下関条約の賠償金・開港場を再確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'まずは下の「プリント51要点まとめ」を開いて、日清戦争前夜の朝鮮情勢と下関条約・三国干渉の要点をチェックしよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
